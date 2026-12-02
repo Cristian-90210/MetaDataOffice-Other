@@ -1,31 +1,33 @@
 # Metadata Editor
 
-Aplicație Windows (WPF, .NET 8) pentru modificarea metadatelor unui fișier.
+A Windows app (WPF, .NET 8) for editing a file's metadata.
 
-## Ce poate modifica
+## What it can change
 
-| Câmp | Fișiere |
+| Field | Files |
 |---|---|
-| Data creării, ultima modificare, ultima accesare | orice fișier |
-| Autor, modificat ultima dată de, titlu, companie, număr revizie | Word, Excel, PowerPoint (.docx, .xlsx, .pptx …) |
-| Datele creării/modificării din document | Word, Excel, PowerPoint |
-| Timp total de editare (ore + minute) | Word, Excel, PowerPoint |
+| Created, last modified, last accessed dates | any file |
+| Author, last modified by, title, company, revision number | Word, Excel, PowerPoint (.docx, .xlsx, .pptx …) |
+| Created/modified dates stored inside the document | Word, Excel, PowerPoint |
+| Total editing time (hours + minutes) | Word, Excel, PowerPoint |
 
-## Utilizare
+## Usage
 
-1. Pornește `MetadataEditor.exe`.
-2. Alege un fișier sau trage-l în fereastră.
-3. Modifică valorile (format dată: `zz.ll.aaaa hh:mm:ss`).
-4. Apasă **Aplică modificările**. Implicit se creează o copie de rezervă `nume (backup).ext`.
+1. Run `MetadataEditor.exe`.
+2. Pick a file or drag it onto the window.
+3. Edit the values (date format: `dd.MM.yyyy HH:mm:ss`).
+4. Click **Aplică modificările** (Apply changes). By default a backup copy `name (backup).ext` is created first.
 
-Fișierul trebuie să fie închis în Word/Excel/PowerPoint în momentul salvării.
+The file must be closed in Word/Excel/PowerPoint when you save.
 
-## Compilare
+> The app's interface is in Romanian.
 
-Necesită [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
+## Building
+
+Requires the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
 
 ```powershell
 dotnet publish MetadataEditor -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o publish
 ```
 
-Rezultatul: `publish\MetadataEditor.exe` (necesită .NET 8 Desktop Runtime).
+Output: `publish\MetadataEditor.exe` (requires the .NET 8 Desktop Runtime).
