@@ -1,0 +1,129 @@
+<Window x:Class="MetadataEditor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Metadata Editor" Width="760" Height="800" MinWidth="620" MinHeight="600"
+        WindowStartupLocation="CenterScreen" AllowDrop="True"
+        Drop="Window_Drop" DragOver="Window_DragOver"
+        FontFamily="Segoe UI" FontSize="13" Background="#FAFAFA">
+    <DockPanel Margin="16">
+
+        <!-- Fișier -->
+        <Border DockPanel.Dock="Top" BorderBrush="{StaticResource Border}" BorderThickness="1"
+                CornerRadius="6" Background="White" Padding="12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="FileNameText" Text="Niciun fișier selectat" FontSize="15" FontWeight="SemiBold"
+                               TextTrimming="CharacterEllipsis"/>
+                    <TextBlock x:Name="FilePathText" Text="Trage un fișier aici sau apasă „Alege fișier…”"
+                               Foreground="{StaticResource Muted}" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+                <Button Grid.Column="1" Content="Alege fișier…" Click="Browse_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- Acțiuni -->
+        <Grid DockPanel.Dock="Bottom" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center">
+                <CheckBox x:Name="BackupCheck" Content="Fă o copie de rezervă înainte de salvare" IsChecked="True"/>
+                <TextBlock x:Name="StatusText" Margin="0,4,0,0" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+            </StackPanel>
+            <Button Grid.Column="1" x:Name="ReloadButton" Content="Reîncarcă" Click="Reload_Click" IsEnabled="False"/>
+            <Button Grid.Column="2" x:Name="ApplyButton" Content="Aplică modificările" Style="{StaticResource Primary}"
+                    Click="Apply_Click" IsEnabled="False"/>
+        </Grid>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="EditorPanel" IsEnabled="False">
+
+                <!-- Date sistem de fișiere -->
+                <GroupBox Header="Datele fișierului (Windows / Explorer) – orice tip de fișier">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="170"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Style="{StaticResource Label}" Text="Creat:"/>
+                        <TextBox Grid.Column="1" x:Name="FsCreated"/>
+                        <Button Grid.Column="2" Content="Acum" Tag="FsCreated" Click="Now_Click"/>
+
+                        <TextBlock Grid.Row="1" Style="{StaticResource Label}" Text="Ultima modificare:"/>
+                        <TextBox Grid.Row="1" Grid.Column="1" x:Name="FsModified"/>
+                        <Button Grid.Row="1" Grid.Column="2" Content="Acum" Tag="FsModified" Click="Now_Click"/>
+
+                        <TextBlock Grid.Row="2" Style="{StaticResource Label}" Text="Ultima accesare:"/>
+                        <TextBox Grid.Row="2" Grid.Column="1" x:Name="FsAccessed"/>
+                        <Button Grid.Row="2" Grid.Column="2" Content="Acum" Tag="FsAccessed" Click="Now_Click"/>
+
+                        <TextBlock Grid.Row="3" Grid.ColumnSpan="3" Margin="0,4,0,0" Foreground="{StaticResource Muted}"
+                                   Text="Format: zz.ll.aaaa hh:mm:ss  (ex. 15.03.2025 09:30:00)"/>
+                    </Grid>
+                </GroupBox>
+
+                <!-- Proprietăți Office -->
+                <GroupBox Header="Proprietățile documentului (Word, Excel, PowerPoint)">
+                    <StackPanel>
+                        <TextBlock x:Name="OfficeNote" TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="0,0,0,6"/>
+                        <Grid x:Name="OfficePanel">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="170"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
+                                <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Style="{StaticResource Label}" Text="Autor:"/>
+                            <TextBox Grid.Column="1" Grid.ColumnSpan="2" x:Name="DocAuthor"/>
+
+                            <TextBlock Grid.Row="1" Style="{StaticResource Label}" Text="Modificat ultima dată de:"/>
+                            <TextBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" x:Name="DocLastModifiedBy"/>
+
+                            <TextBlock Grid.Row="2" Style="{StaticResource Label}" Text="Titlu:"/>
+                            <TextBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" x:Name="DocTitle"/>
+
+                            <TextBlock Grid.Row="3" Style="{StaticResource Label}" Text="Companie:"/>
+                            <TextBox Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" x:Name="DocCompany"/>
+
+                            <TextBlock Grid.Row="4" Style="{StaticResource Label}" Text="Creat (în document):"/>
+                            <TextBox Grid.Row="4" Grid.Column="1" x:Name="DocCreated"/>
+                            <Button Grid.Row="4" Grid.Column="2" Content="Ca fișierul" Tag="DocCreated" Click="CopyFromFs_Click"
+                                    ToolTip="Copiază data „Creat” din secțiunea de mai sus"/>
+
+                            <TextBlock Grid.Row="5" Style="{StaticResource Label}" Text="Modificat (în document):"/>
+                            <TextBox Grid.Row="5" Grid.Column="1" x:Name="DocModified"/>
+                            <Button Grid.Row="5" Grid.Column="2" Content="Ca fișierul" Tag="DocModified" Click="CopyFromFs_Click"
+                                    ToolTip="Copiază data „Ultima modificare” din secțiunea de mai sus"/>
+
+                            <TextBlock Grid.Row="6" Style="{StaticResource Label}" Text="Număr revizie:"/>
+                            <TextBox Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" x:Name="DocRevision"/>
+
+                            <TextBlock Grid.Row="7" Style="{StaticResource Label}" Text="Timp total de editare:"/>
+                            <StackPanel Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal">
+                                <TextBox x:Name="DocHours" Width="70" HorizontalContentAlignment="Right"/>
+                                <TextBlock Text="ore" VerticalAlignment="Center" Margin="6,0,14,0"/>
+                                <TextBox x:Name="DocMinutes" Width="50" HorizontalContentAlignment="Right"/>
+                                <TextBlock Text="minute" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>
